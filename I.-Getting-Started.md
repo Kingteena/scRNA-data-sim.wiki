@@ -1,2 +1,0 @@
-This page will detail about the Prerequisites & Installation needed for the project 
-Also could have additional subpage which discusses the Dataset Specifications, focusing on the reasoning behind the parameters chosen for each run simulated 
