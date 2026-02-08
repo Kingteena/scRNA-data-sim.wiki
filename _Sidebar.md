@@ -1,6 +1,7 @@
 ### [[Home]]
 
 ### I. Getting Started
+* [[Installation & Setup]]
 
 ### II. Simulation Pipeline
 * [[Simulating Error Rates]]
