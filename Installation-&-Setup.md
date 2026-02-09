@@ -1,10 +1,9 @@
-# Installation
-
+# Destination 
 All the required tools should be installed into the `tools` directory.
 
 Note: The installation instructions below are tailored for HPC systems using `module` to manage software. On other systems, simply install from the respective sources or use package managers like `conda` or `brew`.
 
-## Conda Environment
+# Conda Environment
 Conda is recommended for managing the software dependencies. Conda can be directly loaded on HPC systems using `module`:
 
 ```bash
@@ -19,7 +18,7 @@ conda activate Simulation
 conda update --all
 ```
 
-## CellCoal
+# CellCoal
 You can then install CellCoal by following the instructions on their respective GitHub repositories. For this Simulation, we employed the version CellCoal-1.1.1. 
  
 Cellcoal needs to be complied after downloading:
@@ -29,7 +28,7 @@ cd cellcoal-x.y.z
 make
 ```
 
-## CellPhy
+# CellPhy
 CellPhy can be used directly from the provided script, in this simulation project, cellphy-0.9.4 was employed. However, installing it this way will not allow it to generate .svg visualizations of the trees. This requires installing R and the required packages as described in the CellPhy repository. However, the R packages are already included in the conda environment. As such, R needs to be installed separately if you wish to generate the visualizations.
 
 To install R, you can use `module` or `conda`. Using `module` on HPC systems is recommended:
@@ -42,7 +41,7 @@ module load R
 conda install R
 ```
 
-## BEAST2 and phylonco package
+# BEAST2 and phylonco package
 When installing Beast2 it is also recommended to install [beagle](https://github.com/beagle-dev/beagle-lib) separately for better performance with BEAST2. Both can be loaded via `module` on HPC systems.
 
 ```bash
@@ -55,7 +54,7 @@ To install the phylonco package for BEAST2, you can use the BEAST2 package manag
 ```bash
 packagemanager -add phylonco
 ```
-## TreeDist R Package 
+# TreeDist R Package 
 This is an R package developed by Professor Martin R. Smith of Durham University, that utilises various tools to quantify the topological distances between unweighted phylogenetic trees. In this project it was employed to calculate the Generalised Robinson-Foulds distance between two or more trees, to reflect the similarity between them. 
 
 Install and load the library using a CRAN library with the below commands
