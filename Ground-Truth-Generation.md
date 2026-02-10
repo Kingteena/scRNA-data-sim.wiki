@@ -128,7 +128,7 @@ def simulate_state_ges(nstates, ngenes, alpha_ges):
 ```
 
 
-The cell counts are also within a discrete uniform distribution, with specified library sizes of '<MAXLIB = 5000>` and '<MINLIB = 1000>` which are derived from other simulation studies previously completed. As seen below, the expression matrix is ,however, based on Poisson distribution. 
+The cell counts are also within a discrete uniform distribution, with specified library sizes of `<MAXLIB = 5000>` and '<MINLIB = 1000>` which are derived from other simulation studies previously completed. As seen below, the expression matrix is ,however, based on Poisson distribution. 
 
 ```python 
     # 4. Generate Poisson Counts for the WHOLE matrix at once
