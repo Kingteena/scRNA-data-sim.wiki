@@ -63,7 +63,7 @@ In order to count for the 'low coverage' commonly see in scRNA-seq data, a key f
 
 $$ SNR = \frac{Somatic Mutation Rate}{Sequencing Error Rate} $$
 
-<ins>As detailed in Table 1,</ins> this design examined the extent to which **varying levels of sequencing noise** impact the accuracy of the reconstructed phylogeny, and whether a high density of **"true"** SNVs could effectively buffer against the noise added by sequencing errors.
+<ins>As detailed in Table 1,</ins> this examined the extent to which **varying levels of sequencing noise** impact the accuracy of the reconstructed phylogeny, and whether a high density of **"true"** SNVs could effectively buffer against the noise added by sequencing errors.
 
 &nbsp;
 
