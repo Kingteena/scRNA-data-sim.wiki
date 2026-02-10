@@ -1,6 +1,4 @@
 
-## Ground Truth Generation 
-
 Practically, Single-cell RNA sequencing (scRNA-seq) data can be used to identify Single Nucleotide Variants - SNVs, subclonal populations based on expression-based mutations, to infer cancer cell phylogenies (clonal evolution). However there are several key setbacks that limit the accuracy of its inference; 
 
 ### 1. High Sparsity and Technical Dropouts
