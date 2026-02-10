@@ -1,5 +1,5 @@
 
-Practically, Single-cell RNA sequencing (scRNA-seq) data can be used to identify Single Nucleotide Variants - SNVs, subclonal populations based on expression-based mutations, to infer cancer cell phylogenies (clonal evolution). However there are several key setbacks that limit the accuracy of its inference; 
+Single-cell RNA sequencing (scRNA-seq) data can be used to identify Single Nucleotide Variants (SNVs) to infer cancer cell phylogenies (clonal evolution), however, there are several key setbacks that limit the accuracy of its inference; 
 
 ### 1. High Sparsity and Technical Dropouts
 The presence of high sparsity and technical dropouts within scRNA-seq data leads to many expressed genes not being detected in individual cells and thus creating missing data. Therefore when inferring phylogenies, it will lead to poorly resolved tree and inaccurate branch lengths as tree reconstruction models used can become **trapped** in the 'local optimal' tree.  
@@ -8,16 +8,20 @@ The presence of high sparsity and technical dropouts within scRNA-seq data leads
 scRNA-seq only captures actively transcribed genes, thus many somatic mutations that drive cancer evolution but reside in non-coding regions or in genes that are not expressed are missed. This low coverage makes it hard to distinguish between true mutations and sequencing/technical errors when constructing the phylogenetic trees.
 
 ### 3. Impact of Variable cell states and expression levels
-Expression levels can also waiver due to cell state, cell cycle stage, or environmental factors, and this noise could be mistaken for actual genetic evolutionary shifts which can mask any underlying, consistent clonal evolution. 
+Expression levels can also waiver due to cell state, cell cycle stage, or environmental factors, and this noise could be mistaken for actual genetic evolutionary shifts which can mask any underlying clonal evolution. 
 
 
 ***
 
 ### _Through this project, we aimed to incorporate these limiting factors into the simulated cell cancer lineages, in order to replicate practical scRNA-seq as close as possible._ 
 
+&nbsp;
+
 CellCoal was employed to simulate **8** different simulation scenarios; for each scenario 100 datasets were generated with a limited genome length **(500,000 sites)**, number of cells **(20 cells)** and population size **(10,000)** to account of the time period allocated for the research project.
  
 Further, as detailed below, within each of the parameter files, the remaining specified parameters were constant to replicate similar standards seen for practical scRNA-seq data, especially a sequencing coverage of **10X** and allelic dropout rate (ADO) of **1e-5**. Refer to `<CellCoal_Sim_script>` for additional information about parameter files 
+
+&nbsp;
 
 ```
 [PARAMETER FILE for CellCoal] [text in brackets will be ignored]
@@ -55,35 +59,38 @@ Further, as detailed below, within each of the parameter files, the remaining sp
 ### _Simulating Error Rates_ 
 ---
 
-In order to incorporate the 'low coverage' commonly see in scRNA-seq data, each run from 1-8 had an increasing **Somatic mutation rate** to **Sequencing error rate** ratio. 
+In order to count for the 'low coverage' commonly see in scRNA-seq data, a key factor of the project was focusing on the relationship between the  Somatic Mutation Rate (signal defining evolutionary history) and the Sequencing Error Rate (the obscuring noise). The SNR ratio, as seen below, was varied across each of the runs, with Runs 1, 3, 5 and 7 with _Low SNR Ratios_ and Runs 2, 4, 6 and 8 with _High SNR ratios_.  
 
-As detailed in Table one, this enabled the examination of whether regardless of the amount of SNV's present, if a higher somatic mutation signal would lead to a **more accurate** construction of the origin phylogeny. 
+$$ SNR = \frac{Somatic Mutation Rate}{Sequencing Error Rate} $$
 
+<ins>As detailed in Table 1,</ins> this design examined the extent to which **varying levels of sequencing noise** impact the accuracy of the reconstructed phylogeny, and whether a high density of **"true"** SNVs could effectively buffer against the noise added by sequencing errors.
 
+&nbsp;
 
-**Table One: Somatic Mutation Rate to Sequencing Error rate ratios for each respective run simulated**
+**_Table One_ -> SNR ratios for each respective run simulated and Average SNV's expected**
 
-| **Run Number** | **Somatic Mutation Rate** | **Sequencing Error rate** |     **Ratio Value**        | **Average SNVs Generated** |
+| **Run Number** | **Somatic Mutation Rate** | **Sequencing Error rate** |   **SNR Ratio Value**      | **Average SNVs Generated** |
 |:---------------|:-------------------------:|--------------------------:|---------------------------:|---------------------------:|
-|      1         |         2e-08             |          9e-04            |         2.2e-05            |           54,000           |  
-|      2         |         2e-07             |          5e-04            |         4.0e-04            |           53,000           | 
+|      1         |         2e-08             |          9e-04            |       **2.2e-05**          |           54,000           |  
+|      2         |         2e-07             |          5e-04            |       **4.0e-04**          |           53,000           | 
 | &nbsp; | &nbsp; |
-|      3         |         2e-08             |          7e-04            |         2.9e-05            |           50,000           | 
-|      4         |         2e-07             |          4e-04            |         5.0e-04            |           50,000           |
+|      3         |         2e-08             |          7e-04            |       **2.9e-05**          |           50,000           | 
+|      4         |         2e-07             |          4e-04            |       **5.0e-04**          |           50,000           |
 | &nbsp; | &nbsp; |
-|      5         |         2e-08             |          5e-04            |         4.0e-05            |           38,000           |  
-|      6         |         2e-07             |          2e-04            |         1.0e-03            |           36,000           |  
+|      5         |         2e-08             |          5e-04            |       **4.0e-05**          |           38,000           |  
+|      6         |         2e-07             |          2e-04            |       **1.0e-03**          |           36,000           |  
 | &nbsp; | &nbsp; |
-|      7         |         2e-08             |          3e-04            |         6.7e-05            |           27,000           |
-|      8         |         2e-07             |          6.5e-05          |         3.1e-03            |           23,000           |  
+|      7         |         2e-08             |          3e-04            |       **6.7e-05**          |           27,000           |
+|      8         |         2e-07             |          6.5e-05          |       **3.1e-03**          |           23,000           |  
 
  
-### _Incorporating Cell States_ 
+### _Incorporating Cell and Gene Expression States_ 
 ---
 Further, in order to capture the variable expression levels seen within scRNA-seq, **cell states and gene expression states** were also incorporated during the processing of the simulated datasets using Python's `<numpy>` package. The following are extracted from the `<new_expression.py>` script; 
 
- 
-Firstly, cells are assigned states using a discrete uniform distribution; in which it is maintained that at least 2 of each cellstate is present after the assignment is completed 
+&nbsp;
+
+<ins>Firstly,</ins> cells are assigned states using a **_Discrete uniform distribution_**; in which it is maintained that at least 2 of each cell-state is present after the assignment has been completed 
 
 ```python
 def assign_cells_to_states(cnames, nstates):
@@ -108,7 +115,9 @@ def assign_cells_to_states(cnames, nstates):
     return cell_assignments
 ```
 
-Gene expression states are then further assigned using a Dirichlet distribution and its key concentration parameter 
+&nbsp;
+
+<ins>Gene expression states</ins> are then further assigned using a **_Dirichlet distribution_** and its key concentration parameter 
 
 ``` python
 def simulate_state_ges(nstates, ngenes, alpha_ges):
@@ -126,12 +135,12 @@ def simulate_state_ges(nstates, ngenes, alpha_ges):
     ges = np.random.dirichlet([alpha_ges] * ngenes, nstates)
     return ges
 ```
+&nbsp;
 
-
-The cell counts are also within a discrete uniform distribution, with specified library sizes of `<MAXLIB = 5000>` and `<MINLIB = 1000>` which are derived from other simulation studies previously completed. As seen below, the expression matrix is ,however, based on Poisson distribution. 
+<ins>The cell counts</ins> are also within a **_Discrete uniform distribution_**, with specified library sizes of `<MAXLIB = 5000>` and `<MINLIB = 1000>` which are derived from other simulation studies previously completed. As seen below, the expression matrix is ,however, based on a **_Poisson distribution._** 
 
 ```python 
     # 4. Generate Poisson Counts for the WHOLE matrix at once
     expression_matrix = np.random.poisson(means)
 ```
-
+&nbsp;
