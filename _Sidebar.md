@@ -5,7 +5,6 @@
 * [[Scripts]]
 
 ### II. Simulation Pipeline
-* [[Simulating Error Rates]]
 * [[Ground Truth Generation]]
 * [[Phylogenetic Inference]]
 
