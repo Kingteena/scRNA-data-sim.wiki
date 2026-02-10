@@ -1,7 +1,8 @@
 ### [[Home]]
 
-### I. Getting Started
+### I. Usage
 * [[Installation & Setup]]
+* [[Scripts]]
 
 ### II. Simulation Pipeline
 * [[Simulating Error Rates]]
@@ -15,6 +16,5 @@
 
 ### IV. Resources
 * [[Bibliography]]
-* [[Scripts]]
 ---
 **[Main GitHub Repository](https://github.com/Kingteena/scRNA-data-sim)**
