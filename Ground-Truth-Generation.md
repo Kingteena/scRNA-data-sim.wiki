@@ -59,9 +59,9 @@ Further, as detailed below, within each of the parameter files, the remaining sp
 ### _Simulating Error Rates_ 
 ---
 
-In order to count for the 'low coverage' commonly see in scRNA-seq data, a key factor of the project was focusing on the relationship between the  Somatic Mutation Rate (signal defining evolutionary history) and the Sequencing Error Rate (the obscuring noise). The SNR ratio, as seen below, was varied across each of the runs, with Runs 1, 3, 5 and 7 with _Low SNR Ratios_ and Runs 2, 4, 6 and 8 with _High SNR ratios_.  
+In order to count for the 'low coverage' commonly see in scRNA-seq data, a key factor of the project was focusing on the relationship between the  Somatic Mutation Rate (signal defining evolutionary history) and the Sequencing Error Rate (the obscuring noise). The MRE ratio, as seen below, was varied across each of the runs, with Runs 1, 3, 5 and 7 with _Low MRE Ratios_ and Runs 2, 4, 6 and 8 with _High MRE ratios_.  
 
-$$ SNR = \frac{\text{Somatic Mutation Rate}}{\text{Sequencing Error Rate}} $$
+$$ MRE = \frac{\text{Somatic Mutation Rate}}{\text{Sequencing Error Rate}} $$
 
 <ins>As detailed in Table 1,</ins> this examined the extent to which **varying levels of sequencing noise** impact the accuracy of the reconstructed phylogeny, and whether a high density of **"true"** SNVs could effectively buffer against the noise added by sequencing errors.
 
@@ -69,7 +69,7 @@ $$ SNR = \frac{\text{Somatic Mutation Rate}}{\text{Sequencing Error Rate}} $$
 
 **_Table One_ -> SNR ratios for each respective run simulated and Average SNV's expected**
 
-| **Run Number** | **Somatic Mutation Rate** | **Sequencing Error rate** |   **SNR Ratio Value**      | **Average SNVs Generated** |
+| **Run Number** | **Somatic Mutation Rate** | **Sequencing Error rate** |   **MRE Ratio Value**      | **Average SNVs Generated** |
 |:---------------|:-------------------------:|--------------------------:|---------------------------:|---------------------------:|
 |      1         |         2e-08             |          9e-04            |       **2.2e-05**          |           54,000           |  
 |      2         |         2e-07             |          5e-04            |       **4.0e-04**          |           53,000           | 
