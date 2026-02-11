@@ -61,7 +61,7 @@ Further, as detailed below, within each of the parameter files, the remaining sp
 
 In order to count for the 'low coverage' commonly see in scRNA-seq data, a key factor of the project was focusing on the relationship between the  Somatic Mutation Rate (signal defining evolutionary history) and the Sequencing Error Rate (the obscuring noise). The SNR ratio, as seen below, was varied across each of the runs, with Runs 1, 3, 5 and 7 with _Low SNR Ratios_ and Runs 2, 4, 6 and 8 with _High SNR ratios_.  
 
-$$ SNR = \frac{Somatic Mutation Rate}{Sequencing Error Rate} $$
+$$ SNR = \frac{\text{Somatic Mutation Rate}}{\text{Sequencing Error Rate}} $$
 
 <ins>As detailed in Table 1,</ins> this examined the extent to which **varying levels of sequencing noise** impact the accuracy of the reconstructed phylogeny, and whether a high density of **"true"** SNVs could effectively buffer against the noise added by sequencing errors.
 
