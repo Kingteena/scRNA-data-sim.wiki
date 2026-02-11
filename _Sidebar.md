@@ -6,7 +6,7 @@
 
 ### II. Simulation Pipeline
 * [[Ground Truth Generation]]
-* [[Phylogenetic Inference]]
+* [[Recreating Analysis]]
 
 ### III. Results & Analysis
 * [[Accuracy Metrics]]
