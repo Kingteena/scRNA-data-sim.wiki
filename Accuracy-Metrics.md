@@ -70,13 +70,13 @@ This metric looks at the overall phylogenetic map, and assess the Branch length 
 
 It is  a non-parametric test that is used to determine whether two dependent (paired) samples differ significantly from each other, employing a ranking comparison of the paired differences. Its main assumptions include; 
 
-#### _1. Repeated measurements for the same variables under two different conditions or before and after a treatment_
+**_1. Repeated measurements for the same variables under two different conditions or before and after a treatment:_**
   The 5 key metric values calculated to assess the accuracy of inferred phylogeny from both BEAST and Cellphy for the same respective CellCoal Origin tree 
 
-#### _2. The data being compared should be Metric or Ordinal_ 
+**_2. The data being compared should be Metric or Ordinal:_** 
 The metric values are all quantitative measurements and can thus be used within the statistical test 
 
-#### _3. No Extreme Outliers in the differences_ 
+**_3. No Extreme Outliers in the differences:_**
 Since the metric values have already been normalized whilst being calculated, there will not be any extreme outliers that could impact the ranking process
 
 &nbsp;
@@ -87,6 +87,6 @@ The Wilcoxon test has hypotheses based upon whether there is a major differences
 
 Null Hypothesis or H₀:
 
-Hₐ: 
+Alternate Hypothesis or Hₐ: 
 
 &nbsp;
