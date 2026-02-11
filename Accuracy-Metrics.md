@@ -9,12 +9,12 @@ In order to assess and quantify the **accuracy** of the phylogenetic inferences 
  
 Additionally, **_Wilcoxon's signed-rank test_** was also employed to determine the statistical significance of the calculated metrics for each simulated run. 
 
-All of these parameters and statitical tests are completed within the `boxplot_draw.R` script, which is called by a bash caller `boxplot_caller.sh`, please refer to the script for the entire workflow of the calculations. 
+All of these parameters and statitical tests are completed within the `boxplot_draw.R` script, which is called by a bash caller `boxplot_caller.sh` script, please refer to the two scripts for the entire workflow of the metric calculations. 
 
 &nbsp;
 
   ## 1. Normalized Robinson Foulds Distance
-This metric is the industry standard for determining accuracy in topology. It measures the symmetric differences between bipartitions or splits and is highly effective for a broad overview of accuracy, though it can be highly sensitive to the displacement of even a single leaf, indicating only the number of exact partitions that were inferred. The TreeDist package allows for normalization of Robinson Foulds, and was called as seen below. 
+This metric is the industry standard for determining accuracy in topology. It measures the symmetric differences between bipartitions or splits and is highly effective for a broad overview of accuracy, though it can be highly sensitive to the displacement of even a single leaf, indicating only the number of exact partitions that were inferred. The `TreeDist::RobinsonFoulds` package allows for normalization of Robinson Foulds, and was called as seen below. 
 
 ```R
   RF_value  <- TreeDist::RobinsonFoulds(current_true, current_inferred, normalize = TRUE)
@@ -24,7 +24,7 @@ This metric is the industry standard for determining accuracy in topology. It me
   ## 2. Normalized Jaccard–Robinson–Foulds Distance
  This metric is a variation of the RF distances, which uses the Jaccard index to apply "weight" to similar clusters. It is a robust metric that provides  
  partial credit if the majority of the clade has overlapped, indicating how close the partitions inferred by BEAST and/or Cellphy were to that of the
- origin tree. The Treedist package further allows for normalization of Jaccard Robinson foulds, and was called as seen below. 
+ origin tree. The `Treedist::JaccardRobinsonFoulds` package further allows for normalization of Jaccard Robinson foulds, and was called as seen below. 
 
 ```R
   JRF_value <- TreeDist::JaccardRobinsonFoulds(current_true, current_inferred, k = 1.1, normalize = TRUE)
@@ -33,7 +33,7 @@ This metric is the industry standard for determining accuracy in topology. It me
 
   ## 3. Normalized Clustering Information Distance
   This metric focuses on the amount of shared information content of splits and clusters found between the true and inferred trees. It is quite robust 
-  and is better than RF and JRF at recognizing when the phylogenetic tree is "mostly correct" within its deep internal structure, as it is less sensitive to "wild" taxa (cells that jump around the tree). The Treedist package further allows for normalization of CID, and was called as seen below. 
+  and is better than RF and JRF at recognizing when the phylogenetic tree is "mostly correct" within its deep internal structure, as it is less sensitive to "wild" taxa (cells that jump around the tree). The `Treedist::ClusteringInfoDistance` package further allows for normalization of CID, and was called as seen below. 
 
 ```R 
  CID_value <- TreeDist::ClusteringInfoDistance(current_true, current_inferred, normalize = TRUE)
@@ -42,7 +42,7 @@ This metric is the industry standard for determining accuracy in topology. It me
 &nbsp;
 
   ## 4. Quartet Divergence 
-The metric counts the number of leaf quartets (taxa) are identical, differ, or are unresolved between the inferred and true trees. The quartet distance is highly sensitive to local inaccuracies, thus it is ideal when evaluating single-cell phylogenies where leaf placements can be unstable due to dropouts or sequencing noise. The symmetric divergence is then calculated, representing the normalized percentage of cells that are surrounded by the correct "neighbor" cells/tips between the trees. The Quartet package was used for the metric, as seen below. 
+The metric counts the number of leaf quartets (taxa) are identical, differ, or are unresolved between the inferred and true trees. The quartet distance is highly sensitive to local inaccuracies, thus it is ideal when evaluating single-cell phylogenies where leaf placements can be unstable due to dropouts or sequencing noise. The symmetric divergence is then calculated, representing the normalized percentage of cells that are surrounded by the correct "neighbor" cells/tips between the trees. The `Quartet::QuartetDivergence` package was used for the metric, as seen below. 
 
 ```R  
 status_value <- Quartet::QuartetStatus(current_true, current_inferred)
@@ -52,10 +52,8 @@ QD_value     <- Quartet::QuartetDivergence(status_value, similarity = FALSE)
 &nbsp;
 
   ## 5. Normalized Path Distance
-  PathDist does not support normalize = TRUE as an argument, Manual Normalization is needed,  Is the overall 'global phylogenetic map' or distance                    
-  between taxa correct between the trees?
-: Unlike the first four metrics (which only care about the shape), Path Distance measures Branch Length Accuracy.
- The difference in the number of "steps" (or branch lengths) between every pair of tips in the tree.
+This metric looks at the overall phylogenetic map, and assess the Branch length accuracy between the two phylogenetic trees. It specifically calculated the differences in the number of branch lengths between each pair of tips in the tree. The `TreeDist::PathDist` package does not support `normalize = TRUE` as an argument, thus Manual Normalization using the Steel and Penny distance (1993) is completed within the script, as seen below 
+ 
 ```R
   base_path <- TreeDist::PathDist(current_true, current_inferred)
 
@@ -68,5 +66,27 @@ QD_value     <- Quartet::QuartetDivergence(status_value, similarity = FALSE)
 
 &nbsp;
 
-## Wilcoxon Signed Rank Test
-non-parametric test that does not assume normal distribution of data. It is ideal for paired, often skewed accuracy data, providing robust, rank-based comparisons. 
+## Statistical Test - Wilcoxon Signed Rank Test
+
+It is  a non-parametric test that is used to determine whether two dependent (paired) samples differ significantly from each other, employing a ranking comparison of the paired differences. Its main assumptions include; 
+
+#### _1. Repeated measurements for the same variables under two different conditions or before and after a treatment_
+  The 5 key metric values calculated to assess the accuracy of inferred phylogeny from both BEAST and Cellphy for the same respective CellCoal Origin tree 
+
+#### _2. The data being compared should be Metric or Ordinal_ 
+The metric values are all quantitative measurements and can thus be used within the statistical test 
+
+#### _3. No Extreme Outliers in the differences_ 
+Since the metric values have already been normalized whilst being calculated, there will not be any extreme outliers that could impact the ranking process
+
+&nbsp;
+
+#### Hypotheses 
+---
+The Wilcoxon test has hypotheses based upon whether there is a major differences within the central tendency, this is detailed further below; 
+
+Null Hypothesis or H₀:
+
+Hₐ: 
+
+&nbsp;
