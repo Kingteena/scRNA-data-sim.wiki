@@ -70,7 +70,7 @@ $$ MRE = \frac{\text{Somatic Mutation Rate}}{\text{Sequencing Error Rate}} $$
 **_Table One_ -> SNR ratios for each respective run simulated and Average SNV's expected**
 
 | **Run Number** | **Somatic Mutation Rate** | **Sequencing Error rate** |   **MRE Ratio Value**      | **Average SNVs Generated** |
-|:---------------|:-------------------------:|--------------------------:|---------------------------:|---------------------------:|
+|:--------------:|:-------------------------:|:-------------------------:|:--------------------------:|:--------------------------:|
 |      1         |         2e-08             |          9e-04            |       **2.2e-05**          |           54,000           |  
 |      2         |         2e-07             |          5e-04            |       **4.0e-04**          |           53,000           | 
 | &nbsp; | &nbsp; |
