@@ -11,7 +11,6 @@
 ### III. Results & Analysis
 * [[Accuracy Metrics]]
 * [[Key Results Summary]]
-* [[Troubleshooting MCMC]]
 
 ### IV. Resources
 * [[Bibliography]]
