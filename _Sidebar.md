@@ -6,7 +6,6 @@
 
 ### II. Simulation Pipeline
 * [[Ground Truth Generation]]
-* [[Recreating Analysis]]
 
 ### III. Results & Analysis
 * [[Accuracy Metrics]]
